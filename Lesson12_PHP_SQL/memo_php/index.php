@@ -7,7 +7,7 @@ error_reporting(E_ALL); // すべてのエラーを報告する
 // データベース接続ファイルを読み込む
 include './dbConnection.php';
 // データ選択ファイルを読み込む
-include './delete.php'; // ★ここを追加★
+include './delete.php';
 include './select.php';
 include './insert.php';
 ?>
@@ -23,36 +23,36 @@ include './insert.php';
 <body>
     <div class="container">
         <div class="memo_form">
-          <h2>メモを追加</h2>
-          <form method="post" action="index.php">
-             <input class="memo_text" type="text" name="body">
-             <input type="submit" value="追加">
-          </form>
+            <h2>メモを追加</h2>
+            <form method="post" action="index.php">
+                <input class="memo_text" type="text" name="body">
+                <input type="submit" value="追加">
+            </form>
         </div>
     
-            <div class="memo_show">
-                <?php foreach($memo_list as $memo): ?>
-                <div class="memo_item">
-                    <div class="memo_title">
-                        <time><?php echo $memo['date'] ?></time>
-                        <p><?php echo $memo['body'] ?></p>
+        <div class="memo_show">
+            <?php foreach($memo_list as $memo): ?>
+            <div class="memo_item">
+                <div class="memo_title">
+                    <time><?php echo $memo['date'] ?></time>
+                    <p><?php echo $memo['body'] ?></p>
+                </div>
+                <div class="btn_area">
+                    <div class="edit_form">
+                        <form action="edit.php" method="post">
+                            <input type="hidden" name="edit_id" value="<?php echo $memo['id'] ?>">
+                            <input type="submit" value="編集">
+                        </form>
                     </div>
-                    <div class="btn_area">
-                        <div class="edit_form">
-                            <form action="">
-                                <input type="submit" value="編集">
-                            </form>
-                        </div>
-                        <div class="del_area">
-                            <form action="index.php" method="post">
-                                <input type="hidden" name="delete_id" value="<?php echo $memo['id'] ?>">
-                                <input type="submit" value="削除">
-                            </form>
-                        </div>
+                    <div class="del_area">
+                        <form action="index.php" method="post">
+                            <input type="hidden" name="delete_id" value="<?php echo $memo['id'] ?>">
+                            <input type="submit" value="削除">
+                        </form>
                     </div>
                 </div>
-                <?php endforeach; ?>
             </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </body>
